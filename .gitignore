@@ -16,3 +16,4 @@ dist
 .env.local
 huurbaken.zip
 render.yaml
+.env*
