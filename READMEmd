@@ -1,0 +1,173 @@
+# Huurbaken — Full-Stack Property Acquisition Platform
+
+**Huurbaken** is a bilingual (**Dutch & English**) web platform built for a real estate acquisition company that purchases rented homes and residential buildings directly from property owners. The platform enables landlords to submit property details effortlessly while providing an administrative portal to manage leads.
+
+---
+
+## 1. Live Production Links & Repository
+
+* **Frontend Application (Live HTTPS):** https://huurbaken-kohl.vercel.app
+* **Admin Dashboard (English):** https://huurbaken-kohl.vercel.app/en/admin
+* **Admin Dashboard (Dutch):** https://huurbaken-kohl.vercel.app/nl/admin
+* **Backend API (Live HTTPS):** https://huurbaken-api.onrender.com
+* **API Documentation (Swagger UI):** https://huurbaken-api.onrender.com/docs#/
+* **GitHub Repository:** https://github.com/sajibsarker-1104003/huurbaken
+
+---
+
+## 2. Admin & Environment Configuration (Demo / Review Setup)
+
+* **Admin Panel Access Key (`ADMIN_API_KEY`):** `huurbaken-admin-demo-key-change-me`
+* **Frontend API Base URL (`NEXT_PUBLIC_API_URL`):** `https://huurbaken-api.onrender.com/api`
+* **Backend Port (`PORT`):** `4000`
+* **Rate Limiting & Deduplication:** `RATE_LIMIT_PER_MINUTE=5`, `DUPLICATE_WINDOW_SECONDS=600`
+* **Configured CORS Origins:** `http://localhost:3000,http://localhost:3001,https://huurbaken-kohl.vercel.app`
+* **Email Notification Pipeline:** `NOTIFY_FROM="Huurbaken <onboarding@resend.dev>"` $\rightarrow$ `NOTIFY_TO=sajibsarker1104003@gmail.com`
+
+---
+
+## 3. Brand Identity, Logo Assets, Colors & Typography
+
+### Logo & Favicon Files
+All brand assets are custom-designed and stored in the repository:
+* **SVG Logos & Marks:**
+  * `apps/web/public/brand/logo.svg`
+  * `apps/web/public/brand/logo-on-dark.svg`
+  * `apps/web/public/brand/logo-mark.svg`
+  * `apps/web/src/app/icon.svg`
+* **Favicons & Apple Touch Icons:**
+  * `apps/web/public/favicon.ico`
+  * `apps/web/public/apple-icon.png`
+  * `apps/web/public/brand/favicon.ico`
+  * `apps/web/public/brand/favicon.svg`
+  * `apps/web/public/brand/favicon-32.png`
+  * `apps/web/public/brand/favicon-180.png`
+  * `apps/web/public/brand/favicon-512.png`
+
+### Design Tokens (Colors & Fonts)
+* **Color Palette:** Trustworthy architectural navy/slate tones paired with warm real-estate accents and high-contrast neutrals (configured in `apps/web/src/app/globals.css` and `apps/web/tailwind.config.ts`).
+* **Typography:** Clean, modern sans-serif typography optimized for readability across Dutch and English copy (configured in `apps/web/src/app/[locale]/layout.tsx`).
+
+---
+
+## 4. Monorepo Structure & Tech Stack Flow
+
+```text
+huurbaken/
+├── apps/
+│   ├── web/                 # Next.js 15.5 (App Router), next-intl, Tailwind CSS, Framer Motion
+│   └── api/                 # NestJS 10, Prisma ORM, Upstash Redis, Resend Email, Swagger
+├── packages/
+│   └── shared/              # Shared TypeScript types & Zod schemas (@huurbaken/shared)
+├── docs/                    # Challenge submission & architecture documentation
+└── vercel.json              # Vercel monorepo build & routing configuration
+```
+
+### Technology Stack Flow
+1. **Shared Contract Layer (`@huurbaken/shared`):** Single source of truth for TypeScript interfaces and Zod validation rules shared between frontend forms and backend validation pipes.
+2. **Frontend (`apps/web` on Vercel):** Next.js 15.5 (React 19), TypeScript, Tailwind CSS, `next-intl` (`/en` & `/nl` locale routing), `react-hook-form`, and `next-themes` (Light/Dark theme switching).
+3. **Backend (`apps/api` on Render):** NestJS modular REST API with Swagger OpenAPI documentation, Redis rate-limiting, and Prisma ORM.
+4. **Data & Messaging Infrastructure:**
+   * **Database:** Neon Serverless PostgreSQL
+   * **Cache / Rate Limiter:** Upstash Serverless Redis
+   * **Email Service:** Resend Transactional Email API
+
+---
+
+## 5. System Architecture Flow
+
+```mermaid
+flowchart TD
+    User([Property Owner / Admin]) -->|HTTPS| Vercel[Vercel Edge / Next.js 15 App]
+    
+    subgraph Frontend [apps/web]
+        Vercel --> Middleware[next-intl Middleware /en & /nl]
+        Middleware --> PublicPages[Home, Sell, How It Works, FAQ, Contact]
+        Middleware --> AdminPortal[Admin Dashboard /admin]
+    end
+
+    PublicPages -->|POST /api/leads + JSON| Render[Render Web Service / NestJS API]
+    AdminPortal -->|GET & PATCH /api/leads + x-admin-key| Render
+
+    subgraph Backend [apps/api]
+        Render --> CORS[CORS & Security Guard]
+        CORS --> RateLimit[Redis RateLimitGuard]
+        RateLimit --> ZodPipe[ZodValidationPipe via @huurbaken/shared]
+        ZodPipe --> LeadService[LeadsService]
+    end
+
+    LeadService <-->|Rate Counter & Duplicate Window| Redis[(Upstash Redis)]
+    LeadService <-->|Persist & Query Leads| Postgres[(Neon PostgreSQL)]
+    LeadService -->|Async Alert| Resend[Resend Email API]
+    Resend -->|Notification Email| TeamInbox([Huurbaken Acquisition Inbox])
+```
+
+---
+
+## 6. Core Data & Functional Flows
+
+### A. Property Owner Lead Submission Flow
+1. **Locale & Input:** Owner opens `/en` or `/nl` (or `/sell`) and completes the property submission form.
+2. **Client-Side Validation:** `react-hook-form` validates fields using `@huurbaken/shared` Zod schemas.
+3. **API Dispatch:** Sends `POST https://huurbaken-api.onrender.com/api/leads`.
+4. **Security & Spam Protection:**
+   * `RateLimitGuard` hashes the client IP with `IP_HASH_SALT` and enforces `5 requests/minute` via Redis (`429 Too Many Requests` if exceeded).
+   * Redis checks submission fingerprints across a `600-second` window to prevent duplicate leads.
+5. **Storage & Notification:** Prisma saves the lead to PostgreSQL (`status: NEW`), and `NotifyService` triggers an email alert via Resend.
+6. **Confirmation:** Returns `201 Created` and displays a localized success screen.
+
+```mermaid
+sequenceDiagram
+    actor Owner as Property Owner
+    participant Web as Next.js Frontend
+    participant API as NestJS Backend
+    participant Redis as Upstash Redis
+    participant DB as Neon PostgreSQL
+    participant Mail as Resend Email
+
+    Owner->>Web: Fills & submits property details
+    Web->>Web: Validate via @huurbaken/shared (Zod)
+    Web->>API: POST /api/leads
+    API->>Redis: Check IP rate limit (5/min) & duplicate window (600s)
+    alt Limit or duplicate triggered
+        Redis-->>API: Reject request
+        API-->>Web: 429 / 409 Error
+    else Valid request
+        Redis-->>API: Allow
+        API->>DB: prisma.lead.create(status: NEW)
+        DB-->>API: Saved Lead
+        API->>Mail: Send email alert to acquisition team
+        API-->>Web: 201 Created
+        Web-->>Owner: Show localized confirmation
+    end
+```
+
+### B. Admin Dashboard Flow
+1. **Authentication:** Admin visits `/en/admin` or `/nl/admin` and authenticates using `ADMIN_API_KEY` (`x-admin-api-key` header validated by `AdminAuthGuard`).
+2. **Lead Management:** Views real-time lead statistics and transitions leads across lifecycle states (`NEW` $\rightarrow$ `CONTACTED` $\rightarrow$ `CLOSED`).
+
+### C. Bilingual (i18n) & Theme Flow
+* **Language Switcher:** Seamlessly switches between Dutch (`/nl`) and English (`/en`) while preserving the active route, updating all UI copy, form validation messages, and SEO metadata.
+* **Theme Toggle:** Switches between Light and Dark modes using `next-themes`, dynamically swapping light/dark brand SVG logos.
+
+---
+
+## 7. Testing & Verification Flow
+
+### 1. Local Build & Unit Tests
+```bash
+# Run backend Jest unit tests (LeadsService, deduplication, notifications)
+npm test --workspace=apps/api
+
+# Build shared workspace package
+npm run build --workspace=packages/shared
+
+# Run frontend production build, TypeScript check, and ESLint verification
+npm run build --workspace=apps/web
+```
+
+### 2. Live Production Verification Checklist
+1. **API Health & Docs:** Verify `https://huurbaken-api.onrender.com/health` and test endpoints via Swagger (`https://huurbaken-api.onrender.com/docs#/`).
+2. **End-to-End Lead Test:** Submit a test lead on `https://huurbaken-kohl.vercel.app/en/sell` and verify receipt in the notification email.
+3. **Admin Lifecycle Test:** Log into `https://huurbaken-kohl.vercel.app/en/admin` with `huurbaken-admin-demo-key-change-me` and update the lead status.
+4. **Rate-Limit & Duplicate Test:** Re-submit the same lead within 10 minutes or exceed 5 requests/minute to verify Redis protection.
