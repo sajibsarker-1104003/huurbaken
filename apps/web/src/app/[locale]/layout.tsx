@@ -7,6 +7,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { StickyCta } from '@/components/StickyCta';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import { routing } from '@/i18n/routing';
 import { CONTACT, SITE_URL } from '@/lib/site';
 import '../globals.css';
@@ -57,20 +58,22 @@ export default async function LocaleLayout({ children, params }: Props) {
   };
 
   return (
-    <html lang={locale} className={`${display.variable} ${body.variable}`}>
+    <html lang={locale} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main" className="sr-only z-50 rounded bg-beacon px-4 py-3 font-semibold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           {t('skip')}
         </a>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <Header />
-          <main id="main" className="pb-20 md:pb-0">
-            {children}
-          </main>
-          <Footer />
-          <StickyCta />
-        </NextIntlClientProvider>
+        <ThemeProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <Header />
+            <main id="main" className="pb-20 md:pb-0">
+              {children}
+            </main>
+            <Footer />
+            <StickyCta />
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

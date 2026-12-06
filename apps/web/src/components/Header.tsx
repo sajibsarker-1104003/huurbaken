@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
 
 const LINKS = [
   { href: '/', key: 'home' },
@@ -30,7 +31,7 @@ export function Header() {
     `rounded px-1 py-2 text-[0.97rem] font-medium underline-offset-8 hover:underline ${active ? 'text-beacon underline' : 'text-white/90'}`;
 
   return (
-    <header className="on-dark sticky top-0 z-40 bg-night text-white shadow-[0_1px_0_rgba(255,255,255,0.08)]">
+    <header className="on-dark sticky top-0 z-40 bg-night text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md">
       <div className="wrap flex h-[72px] items-center justify-between gap-4">
         <Link href="/" aria-label={t('home')} className="text-white">
           <Logo />
@@ -44,7 +45,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle className="hidden sm:inline-flex" />
           <div className="hidden sm:block">
             <LanguageSwitcher />
           </div>
@@ -79,7 +81,8 @@ export function Header() {
                 {t(`nav.${l.key}`)}
               </Link>
             ))}
-            <div className="flex items-center justify-between gap-3 pt-4 sm:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 sm:hidden">
+              <ThemeToggle />
               <LanguageSwitcher />
               <Link href="/sell" className="btn btn-primary">
                 {t('ctaShort')}

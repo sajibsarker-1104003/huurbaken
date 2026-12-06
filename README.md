@@ -146,3 +146,51 @@ Claude drafted the requirements analysis, stack decisions, copy (NL/EN) and most
 
 ## Trade-offs / next steps
 This is a marketing site with one write endpoint. In production the leads would flow into a CRM (HubSpot/Pipedrive) and the admin side (lead status, assignment) would get an authenticated dashboard. Not done here: e2e tests (Playwright), real photography, cookie-free analytics.
+
+---
+
+## Enhancements (Senior-level upgrade)
+
+### Theme system (Light / Dark / System)
+- Full CSS-variable driven theme with Tailwind `darkMode: 'class'`
+- `next-themes` + ThemeToggle in the header (☀️ / 🌙 / 💻)
+- Smooth color transitions; respects `prefers-reduced-motion`
+- All surfaces, cards, forms, and text adapt correctly
+
+### Admin panel
+- Route: `/nl/admin` or `/en/admin`
+- Protected by `X-Admin-Key` header (env `ADMIN_API_KEY`)
+- Features:
+  - Login with API key (stored in localStorage for demo)
+  - Live stats cards (total, last 7 days, by status)
+  - Filterable lead table
+  - Inline status updates (NEW → CONTACTED → CLOSED)
+- API endpoints (Swagger documented):
+  - `GET /api/leads` — list (paginated, filterable)
+  - `GET /api/leads/stats`
+  - `GET /api/leads/:id`
+  - `PATCH /api/leads/:id/status`
+
+### Swagger / OpenAPI
+- Already present at `/docs`
+- Enhanced description, API key auth support, persistAuthorization
+- Admin routes fully documented
+
+### Motion & modern visuals
+- Framer Motion entrance animations (`MotionSection`, `MotionStagger`)
+- Hero SVG with floating animation + soft glow
+- Card hover effects with beacon accent + shadow glow
+- Gradient accents on hero
+- Fully responsive (phone / tablet / desktop) with touch-friendly targets
+
+### Brand identity (unchanged, already created)
+- Logo: SVG + favicon set in `apps/web/public/brand/`
+- Colors: Night `#0A1830`, Beacon `#FFB02E`, Ink `#10233D`, Paper `#F3F5F7`
+- Fonts: Newsreader (display) + Public Sans (body)
+
+### Default admin key (demo)
+```
+ADMIN_API_KEY=huurbaken-admin-demo-key-change-me
+NEXT_PUBLIC_ADMIN_API_KEY=huurbaken-admin-demo-key-change-me
+```
+Change these before any real deployment.

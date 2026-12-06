@@ -1,6 +1,7 @@
-import { ConflictException, Injectable, Logger } from '@nestjs/common';
+import { ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { LeadInput } from '@huurbaken/shared';
 import { createHash } from 'crypto';
+import { LeadStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { NotifyService } from './notify.service';
@@ -53,5 +54,53 @@ export class LeadsService {
 
     this.logger.log(`Lead ${lead.id} stored (${input.locale}, ${input.city})`);
     return { ok: true, id: lead.id };
+  }
+
+  async findAll(params?: { status?: LeadStatus; take?: number; skip?: number }) {
+    const take = Math.min(params?.take ?? 50, 100);
+    const skip = params?.skip ?? 0;
+    const where = params?.status ? { status: params.status } : {};
+
+    const [items, total] = await Promise.all([
+      this.prisma.lead.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        take,
+        skip,
+      }),
+      this.prisma.lead.count({ where }),
+    ]);
+
+    return { items, total, take, skip };
+  }
+
+  async findOne(id: string) {
+    const lead = await this.prisma.lead.findUnique({ where: { id } });
+    if (!lead) throw new NotFoundException('Lead not found');
+    return lead;
+  }
+
+  async updateStatus(id: string, status: LeadStatus) {
+    const lead = await this.prisma.lead.findUnique({ where: { id } });
+    if (!lead) throw new NotFoundException('Lead not found');
+    return this.prisma.lead.update({
+      where: { id },
+      data: { status },
+    });
+  }
+
+  async stats() {
+    const [total, byStatus, recent] = await Promise.all([
+      this.prisma.lead.count(),
+      this.prisma.lead.groupBy({ by: ['status'], _count: true }),
+      this.prisma.lead.count({
+        where: { createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } },
+      }),
+    ]);
+    return {
+      total,
+      last7Days: recent,
+      byStatus: Object.fromEntries(byStatus.map((s) => [s.status, s._count])),
+    };
   }
 }
