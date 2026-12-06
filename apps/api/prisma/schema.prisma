@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PropertyType {
+  APARTMENT
+  TERRACED
+  BUILDING
+  OTHER
+}
+
+enum RentedStatus {
+  YES
+  PARTLY
+  NO
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+model Lead {
+  id              String       @id @default(cuid())
+  createdAt       DateTime     @default(now())
+  status          LeadStatus   @default(NEW)
+  name            String
+  email           String
+  phone           String
+  propertyType    PropertyType
+  city            String
+  postcode        String
+  units           Int
+  currentlyRented RentedStatus
+  monthlyRent     Int?
+  message         String?
+  locale          String
+  ipHash          String?
+
+  @@index([createdAt])
+  @@index([email])
+}
