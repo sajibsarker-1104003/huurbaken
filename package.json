@@ -1,0 +1,20 @@
+{
+  "name": "huurbaken",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "postinstall": "npm run build:shared",
+    "build:shared": "npm run build -w @huurbaken/shared",
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev -w @huurbaken/web",
+    "dev:api": "npm run start:dev -w @huurbaken/api",
+    "build": "npm run build:shared && npm run build -w @huurbaken/api && npm run build -w @huurbaken/web",
+    "lint": "npm run lint -w @huurbaken/web",
+    "typecheck": "npm run typecheck -w @huurbaken/shared && npm run typecheck -w @huurbaken/api && npm run typecheck -w @huurbaken/web",
+    "test": "npm run test -w @huurbaken/api",
+    "format": "prettier --write ."
+  },
+  "devDependencies": { "prettier": "^3.3.3" }
+}
