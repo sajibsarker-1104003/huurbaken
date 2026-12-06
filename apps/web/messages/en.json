@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "home": { "title": "Huurbaken | We buy your rented home or building", "description": "Sell your rented home or building directly to Huurbaken. A fair offer within 48 hours, no agent fees, and your tenants simply stay where they are." },
+    "sell": { "title": "Sell your rented property", "description": "Leave your details and receive a no-obligation offer from Huurbaken within 48 hours. No agent, no fees." },
+    "how": { "title": "How it works", "description": "From first contact to the notary in four steps: this is how Huurbaken buys your rented home or building." },
+    "about": { "title": "About us", "description": "Meet Huurbaken: a small team that buys rented property and keeps looking after tenants." },
+    "faq": { "title": "Frequently asked questions", "description": "Answers to the questions owners ask most: tenants, price, costs and timing." },
+    "contact": { "title": "Contact", "description": "Reach Huurbaken by phone, email or form. We reply within one working day." },
+    "privacy": { "title": "Privacy policy", "description": "How Huurbaken handles your personal data, in line with the GDPR." },
+    "terms": { "title": "Terms and imprint", "description": "Terms of use and the legally required company details (Impressum) of Huurbaken." }
+  },
+  "common": {
+    "skip": "Skip to content",
+    "home": "Go to the homepage",
+    "nav": { "home": "Home", "sell": "Sell", "how": "How it works", "about": "About us", "faq": "FAQ", "contact": "Contact" },
+    "primaryNav": "Main navigation",
+    "cta": "Request an offer",
+    "ctaShort": "Request offer",
+    "language": "Language",
+    "switchTo": "Switch language to {language}",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "testData": "Test data only: Huurbaken is a fictional company. Nothing is done with your details."
+  },
+  "footer": {
+    "tagline": "We buy rented homes and buildings directly from their owners.",
+    "explore": "Explore",
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms and imprint",
+    "contactTitle": "Contact",
+    "rights": "© {year} Huurbaken GmbH (fictional). All rights reserved."
+  },
+  "home": {
+    "hero": {
+      "title": "Sell your rented property. No agent, no hassle.",
+      "subtitle": "Huurbaken buys rented homes and buildings directly from owners. Your tenants stay where they are, and you receive a fair, no-obligation offer within 48 hours.",
+      "secondary": "See how it works",
+      "points": ["No agent fees", "Tenants stay tenants", "One dedicated contact"],
+      "cardTitle": "What you can expect from us",
+      "cardText": "A call back within one working day. A written offer within 48 hours. Notary and handover on the date you choose."
+    },
+    "stepsTitle": "Four steps from owner to handover",
+    "stepsIntro": "There is nothing to prepare. We only ask for what we need to make you a fair offer.",
+    "steps": [
+      { "title": "You leave your details", "text": "The short form takes two minutes and commits you to nothing." },
+      { "title": "We call you back", "text": "Your contact person calls within one working day and asks a few questions about the property and tenants." },
+      { "title": "You receive a clear offer", "text": "After our valuation you get a written offer, with an explanation of how we arrived at the price." },
+      { "title": "We go to the notary together", "text": "Happy with it? We arrange the notary. You choose the handover date." }
+    ],
+    "whyTitle": "Why owners choose Huurbaken",
+    "why": [
+      { "title": "Certainty, fast", "text": "No months of viewings and negotiating with several buyers." },
+      { "title": "Tenants stay protected", "text": "Existing leases continue as they are. We simply take over your role as landlord." },
+      { "title": "A transparent price", "text": "You see how our offer is built. Valuation and brokerage cost you nothing." },
+      { "title": "One point of contact", "text": "The same person guides you from the first conversation to handing over the keys." }
+    ],
+    "buyTitle": "What we buy",
+    "buyIntro": "A single home or a whole portfolio, across the Netherlands and Belgium.",
+    "buy": [
+      { "title": "Apartments", "text": "Individual apartments or entire complexes with sitting tenants." },
+      { "title": "Terraced and family homes", "text": "One home or a collection spread across several cities." },
+      { "title": "Residential and mixed-use buildings", "text": "Buildings with several tenants, including commercial space on the ground floor." }
+    ],
+    "faqTitle": "The questions owners ask first",
+    "faqAll": "See all questions",
+    "formTitle": "Curious what your property is worth?",
+    "formIntro": "Leave your details. We call you within one working day, with no obligation."
+  },
+  "sell": {
+    "title": "Sell your rented property to Huurbaken",
+    "intro": "Fill in the form and one of our specialists will contact you within one working day. You don't have to decide anything.",
+    "sideTitle": "What happens after your request?",
+    "sidePoints": [
+      "You get a call back within one working day.",
+      "Within 48 hours you receive a written, no-obligation offer.",
+      "Happy with it? We arrange the notary and you pick the date."
+    ],
+    "reassure": "We only use your details to contact you."
+  },
+  "how": {
+    "title": "How it works",
+    "intro": "Selling a rented property doesn't have to be complicated. Here is the whole journey, and what to expect at each step.",
+    "steps": [
+      { "title": "Request", "duration": "2 minutes", "text": "You leave your details and the basics of the property. Nothing more is needed." },
+      { "title": "Introduction", "duration": "within 1 working day", "text": "Your contact person calls you. We talk through the property, the tenants and your wishes, such as a quick handover or a specific date." },
+      { "title": "Valuation and offer", "duration": "within 48 hours", "text": "We value the property on location, condition and rental income. You receive a written offer with an explanation." },
+      { "title": "Handover", "duration": "4 weeks on average", "text": "Once you agree, we put everything on paper at the notary. On the handover date it is paid and settled. Tenants receive a personal letter from us." }
+    ],
+    "guaranteesTitle": "Our commitments to you",
+    "guarantees": [
+      { "title": "No costs", "text": "Valuation, brokerage and the notary fees for the transfer are on us." },
+      { "title": "No obligation", "text": "An offer is non-binding. You decide whether to accept." },
+      { "title": "Care for tenants", "text": "Rents, contracts and tenant rights stay exactly as they are." }
+    ],
+    "cta": "Ready to get started?"
+  },
+  "about": {
+    "title": "A small team that plays the long game",
+    "intro": "Huurbaken was founded by people who saw first-hand how hard it is to sell a rented property. It can be faster and fairer.",
+    "storyTitle": "Why Huurbaken?",
+    "story": [
+      "A beacon shows ships the way in the dark. That is how we want to be for owners wondering whether it is time to sell: clear, calm and reliable.",
+      "We buy rented homes and buildings to keep them. So we care that tenants are housed well and that agreements are honoured."
+    ],
+    "valuesTitle": "What we stand for",
+    "values": [
+      { "title": "Honest about price", "text": "You get an offer we can explain, even when it is lower than you hoped." },
+      { "title": "Peace for tenants", "text": "Nobody has to move because the building changes hands." },
+      { "title": "Reachable", "text": "You call or email a person who knows your file." }
+    ],
+    "teamTitle": "The team",
+    "team": [
+      { "name": "Sanne de Vries", "role": "Founder and director", "bio": "Spent ten years in real estate finance and knows both sides of the table." },
+      { "name": "Jonas Becker", "role": "Acquisitions and valuation", "bio": "Assesses properties and is your first contact in Germany and the Benelux." },
+      { "name": "Fatima El Idrissi", "role": "Tenant relations", "bio": "Makes sure tenants know what changes, and above all what doesn't." }
+    ],
+    "note": "Names and photos are test data."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "intro": "Can't find your question? Feel free to call or email us.",
+    "items": [
+      { "q": "What happens to my tenants?", "a": "Nothing changes for them. Leases, rent and rights stay the same. They receive a letter with our contact details and the new bank account." },
+      { "q": "How does Huurbaken set the price?", "a": "We look at location, condition, rental income and comparable sales. You receive a written offer with an explanation." },
+      { "q": "What does it cost me?", "a": "Nothing. There are no agent, valuation or brokerage fees. We cover the notary fees for the transfer." },
+      { "q": "How fast can it happen?", "a": "An offer follows within 48 hours of our conversation. After you agree, handover takes four weeks on average, but you choose the date." },
+      { "q": "Do I need to renovate before selling?", "a": "No. We buy properties as they are. Deferred maintenance is reflected in our offer." },
+      { "q": "Is an offer binding?", "a": "No. An offer is non-binding and you don't need to give a reason if you decline." },
+      { "q": "Do you also buy a single home?", "a": "Yes. We buy individual homes as well as complete portfolios." },
+      { "q": "What do you do with my details?", "a": "We only use them to contact you about your property. Read more in our privacy policy." }
+    ]
+  },
+  "contact": {
+    "title": "Get in touch",
+    "intro": "Prefer to call or email? Go ahead. We reply within one working day.",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Available",
+    "hoursValue": "Mon to Fri, 9:00 to 17:30 (CET)",
+    "formTitle": "Or leave your details"
+  },
+  "form": {
+    "optional": "optional",
+    "name": "Your name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "propertyType": "Type of property",
+    "choose": "Choose an option",
+    "propertyTypes": { "apartment": "Apartment", "terraced": "Terraced house", "building": "Building with multiple homes", "other": "Other" },
+    "city": "City",
+    "postcode": "Postcode",
+    "units": "Number of homes or units",
+    "currentlyRented": "Is the property currently rented?",
+    "rented": { "yes": "Yes, fully", "partly": "Partly", "no": "No" },
+    "monthlyRent": "Total rent per month (€)",
+    "monthlyRentHint": "An estimate is fine.",
+    "message": "Message or question",
+    "messagePlaceholder": "For example: when would you like to hand over, or is there deferred maintenance?",
+    "consent": "I agree to the <privacy>privacy policy</privacy> and consent to Huurbaken contacting me.",
+    "submit": "Request an offer",
+    "submitting": "Sending…",
+    "waking": "Please bear with us, our server is waking up. This can take up to half a minute. Don't close this page.",
+    "testNotice": "Test data only: please don't enter real personal data.",
+    "errorSummary": "Please check the highlighted fields.",
+    "errors": {
+      "required": "This field is required.",
+      "invalid_email": "Enter a valid email address.",
+      "invalid_phone": "Enter a valid phone number, for example +31 6 12345678.",
+      "invalid_number": "Enter a valid number.",
+      "too_long": "This text is too long.",
+      "consent": "Please give your consent to continue.",
+      "generic": "Something went wrong. Please try again shortly or call us.",
+      "rate_limited": "You are submitting too quickly. Wait a minute and try again.",
+      "duplicate": "We have just received your request. We'll call you soon.",
+      "network": "We couldn't reach the server. Check your connection and try again."
+    },
+    "success": {
+      "title": "Thank you, we've received your request",
+      "text": "One of our specialists will contact you within one working day. This is a test environment, so nobody will actually call.",
+      "again": "Submit another property"
+    }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: 1 January 2025. Test document for a fictional company.",
+    "sections": [
+      { "h": "Who is responsible?", "p": "Huurbaken GmbH (fictional), Beaconstraße 12, 10115 Berlin, is the controller of your personal data. Contact: hallo@huurbaken.example." },
+      { "h": "What data do we process?", "p": "What you enter in the form: name, email address, phone number, details about the property and your message. We also store a hashed form of your IP address to prevent abuse." },
+      { "h": "Why, and on what legal basis?", "p": "To contact you about your property (your consent, Art. 6(1)(a) GDPR) and to prevent abuse of the form (legitimate interest, Art. 6(1)(f))." },
+      { "h": "How long do we keep data?", "p": "At most 12 months after the last contact, unless you ask for deletion sooner." },
+      { "h": "Do we share data?", "p": "Only with processors who help us deliver the service, such as hosting and email, under data processing agreements within the EEA." },
+      { "h": "Cookies", "p": "This website sets no tracking or marketing cookies. Only a functional cookie remembers your language choice." },
+      { "h": "Your rights", "p": "You can access, correct or delete your data, object to processing and withdraw consent. Email us or lodge a complaint with your supervisory authority." }
+    ]
+  },
+  "terms": {
+    "title": "Terms and imprint",
+    "updated": "All details on this page are test data for a fictional company.",
+    "sections": [
+      { "h": "Imprint (§ 5 DDG)", "p": "Huurbaken GmbH, Beaconstraße 12, 10115 Berlin, Germany. Managing director: Sanne de Vries. Commercial register: Amtsgericht Berlin, HRB 000000 B. VAT ID: DE000000000. Phone: +49 30 5557 0123. Email: hallo@huurbaken.example." },
+      { "h": "No offer", "p": "Information on this website is an invitation to get in touch, not a binding offer. A Huurbaken offer is always written and non-binding until signed at the notary." },
+      { "h": "Liability", "p": "We take great care over the content of this site but cannot guarantee its accuracy or completeness." },
+      { "h": "Test environment", "p": "This website was built as a demonstration. No real properties are bought and submitted details are not used." },
+      { "h": "Governing law", "p": "German law applies to these terms, without prejudice to mandatory consumer protection in your country of residence." }
+    ]
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "text": "The page you're looking for has moved or was never built. Luckily, the way back is easy.",
+    "home": "Back to the homepage"
+  },
+  "org": { "description": "Huurbaken buys rented homes and buildings directly from their owners." }
+}
