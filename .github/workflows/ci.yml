@@ -3,22 +3,27 @@ on:
   push:
     branches: [main]
   pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://user:pass@localhost:5432/db
+      NEXT_PUBLIC_SITE_URL: https://huurbaken.example
+      NEXT_PUBLIC_API_URL: https://api.huurbaken.example/api
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm install
+      - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-        env:
-          NEXT_PUBLIC_SITE_URL: https://huurbaken.example
-          NEXT_PUBLIC_API_URL: https://api.huurbaken.example/api
