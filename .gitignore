@@ -9,3 +9,8 @@ coverage
 .vercel
 next-env.d.ts
 *.tsbuildinfo
+node_modules
+dist
+.next
+.env
+.env.local
