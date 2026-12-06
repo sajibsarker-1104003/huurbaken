@@ -30,7 +30,6 @@ const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
 const DEFAULT_KEY = process.env.NEXT_PUBLIC_ADMIN_API_KEY ?? '';
 
 export default function AdminPage() {
-  const t = useTranslations('common');
   const [key, setKey] = useState('');
   const [authed, setAuthed] = useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
